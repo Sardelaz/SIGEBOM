@@ -54,6 +54,7 @@ body {
   font-size: 15px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 h1,
@@ -267,6 +268,7 @@ a:hover {
 main {
   padding: 24px 26px 56px;
   max-width: 1240px;
+  width: 100%;
 }
 
 .cabecalho-pagina {
@@ -292,6 +294,7 @@ main {
   border: 1px solid var(--linha);
   border-radius: var(--raio-g);
   box-shadow: var(--sombra);
+  min-width: 0;
 }
 
 .cartao>header {
@@ -335,6 +338,7 @@ main {
   border-left: 4px solid var(--aco);
   border-radius: var(--raio-g);
   padding: 14px 16px;
+  min-width: 0;
 }
 
 .indicador.laranja {
@@ -535,6 +539,8 @@ main {
 
 .envolve-tabela {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
 }
 
 .vazio {
@@ -556,6 +562,7 @@ main {
   flex-direction: column;
   gap: 5px;
   margin-bottom: 16px;
+  min-width: 0;
 }
 
 .campo>label {
@@ -584,6 +591,7 @@ main {
   border-radius: var(--raio);
   background: var(--branco);
   width: 100%;
+  max-width: 100%;
 }
 
 .campo textarea {
@@ -636,6 +644,7 @@ fieldset {
   border-radius: var(--raio-g);
   padding: 16px 18px 4px;
   margin: 0 0 20px;
+  min-width: 0;
 }
 
 legend {
@@ -730,6 +739,7 @@ legend {
   position: relative;
   background: #f7f9fb;
   color: var(--tinta-fraca);
+  min-width: 0;
 }
 
 .etapa:last-child {
@@ -822,6 +832,7 @@ legend {
 .ficha dd {
   margin: 0;
   font-size: 14.5px;
+  overflow-wrap: break-word;
 }
 
 .ficha dd.destaque {
@@ -844,6 +855,7 @@ legend {
 .recurso .info {
   flex: 1;
   min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .recurso .guarnicao {
@@ -1088,6 +1100,18 @@ legend {
    Responsivo
    ========================================================================== */
 @media (max-width: 1080px) {
+  :root {
+    --barra: 206px;
+  }
+
+  main {
+    padding: 20px 20px 48px;
+  }
+
+  .topo {
+    padding: 12px 20px;
+  }
+
   .grade-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1100,22 +1124,42 @@ legend {
     grid-template-columns: 1fr;
   }
 
+  .etapa {
+    padding: 12px 12px 14px;
+  }
+
+  .etapa .hora {
+    font-size: 18px;
+  }
+
+  .filtros .campo {
+    flex: 1 1 160px;
+  }
+
   .acesso {
     grid-template-columns: 1fr;
+    min-height: 100dvh;
   }
 
   .acesso-painel {
     padding: 32px 28px;
+    justify-content: flex-start;
+    gap: 24px;
   }
 
   .acesso-painel h1 {
     font-size: 30px;
+  }
+
+  .acesso-form {
+    padding: 32px 28px;
   }
 }
 
 @media (max-width: 860px) {
   .app {
     grid-template-columns: 1fr;
+    min-height: 100dvh;
   }
 
   .barra {
@@ -1125,12 +1169,43 @@ legend {
 
   .barra nav {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    overflow-y: visible;
+    padding: 10px 12px;
+  }
+
+  .barra nav a {
+    min-width: 0;
   }
 
   .rotulo-barra {
     grid-column: 1 / -1;
+  }
+
+  .topo {
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+
+  main {
+    padding: 18px 16px 48px;
+  }
+
+  .cabecalho-pagina {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .cartao>header {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .cartao>.corpo {
+    padding: 16px;
   }
 
   .trilha {
@@ -1142,23 +1217,281 @@ legend {
     border-bottom: 1px solid var(--linha);
   }
 
+  .etapa:last-child {
+    border-bottom: 0;
+  }
+
   .grade-2,
   .grade-3,
-  .grade-4,
   .grade-campos {
     grid-template-columns: 1fr;
+  }
+
+  .grade-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .ficha {
     grid-template-columns: 1fr;
   }
 
-  main {
-    padding: 18px 16px 48px;
+  .recurso {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .entre {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .filtros {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .filtros .campo {
+    flex: 1 1 200px;
+    min-width: 0;
+  }
+
+  .paginacao {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .paginacao .paginas {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .tabela {
+    font-size: 14px;
+  }
+
+  .tabela th,
+  .tabela td {
+    padding: 9px 12px;
+  }
+
+  fieldset {
+    padding: 14px 14px 4px;
+  }
+
+  .acesso-painel .ciclo {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .acesso-painel .ciclo div {
+    flex: 1 1 140px;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  h3 {
+    font-size: 17px;
+  }
+
+  .numero-grande {
+    font-size: 32px;
+  }
+
+  .barra-marca {
+    padding: 12px 14px;
+  }
+
+  .barra nav {
+    padding: 8px 10px;
+  }
+
+  .barra nav a {
+    padding: 10px;
+    font-size: 14px;
+    min-height: 42px;
+    line-height: 1.25;
+  }
+
+  .rotulo-barra {
+    padding: 10px 8px 4px;
+  }
+
+  .barra-usuario {
+    padding: 10px 14px;
   }
 
   .topo {
-    padding: 10px 16px;
+    padding: 10px 12px;
+  }
+
+  .topo .trilha-nav {
+    font-size: 12.5px;
+  }
+
+  .relogio {
+    font-size: 13px;
+  }
+
+  main {
+    padding: 14px 12px 40px;
+  }
+
+  .grade {
+    gap: 14px;
+  }
+
+  .cartao>header {
+    padding: 12px 14px;
+  }
+
+  .cartao>.corpo {
+    padding: 14px;
+  }
+
+  .cabecalho-pagina .acoes-linha {
+    width: 100%;
+  }
+
+  .cabecalho-pagina .acoes-linha .btn {
+    flex: 1 1 auto;
+  }
+
+  .btn {
+    min-height: 40px;
+  }
+
+  .btn-p {
+    min-height: 34px;
+  }
+
+  .campo input[type="text"],
+  .campo input[type="email"],
+  .campo input[type="password"],
+  .campo input[type="tel"],
+  .campo input[type="number"],
+  .campo input[type="date"],
+  .campo input[type="datetime-local"],
+  .campo select,
+  .campo textarea {
+    font-size: 16px;
+  }
+
+  .filtros {
+    padding: 12px 14px;
+  }
+
+  .filtros .campo {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .filtros .btn {
+    width: 100%;
+  }
+
+  .aviso {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+
+  .tabela {
+    font-size: 13.5px;
+  }
+
+  .tabela th,
+  .tabela td {
+    padding: 8px 10px;
+  }
+
+  .paginacao {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .paginacao .paginas button {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .acesso-painel {
+    padding: 24px 18px;
+  }
+
+  .acesso-painel .marca img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .acesso-painel .marca strong {
+    font-size: 26px;
+  }
+
+  .acesso-painel h1 {
+    font-size: 26px;
+    max-width: 100%;
+  }
+
+  .acesso-painel .ciclo {
+    margin-top: 20px;
+    padding-top: 12px;
+  }
+
+  .acesso-form {
+    padding: 28px 18px;
+  }
+
+  .acesso-form h2 {
+    font-size: 23px;
+  }
+
+  .perfis-demo .acoes-linha {
+    flex-direction: column;
+  }
+
+  .perfis-demo .acoes-linha button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 440px) {
+  .barra nav {
+    grid-template-columns: 1fr;
+  }
+
+  .topo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .grade-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .acoes-linha {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .acoes-linha .btn {
+    width: 100%;
+  }
+
+  .acesso-painel .ciclo {
+    flex-direction: column;
+    gap: 10px;
   }
 }
 

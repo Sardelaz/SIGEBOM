@@ -9,7 +9,7 @@
 
 .grade-viaturas {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
     gap: 20px;
     width: 100%;
 }
@@ -22,20 +22,22 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
+    min-width: 0;
+    box-sizing: border-box;
 }
 .viatura-cheia { border-color: #3A7D52; border-width: 2px; }
 
-.viatura-topo { display: flex; justify-content: space-between; align-items: flex-start; background: none; height: auto; }
+.viatura-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; background: none; height: auto; }
 .viatura-tipo { margin: 2px 0 0; font-size: 14px; }
 .ocupacao { margin: 0; font-family: 'Montserrat', sans-serif; font-size: 1.6rem; font-weight: 700; color: #092b2c; }
 
-.vagas { display: flex; gap: 6px; }
+.vagas { display: flex; flex-wrap: wrap; gap: 6px; }
 .vaga { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #3A7D52; box-sizing: border-box; }
 .vaga-ocupada { background: #3A7D52; }
 
 .lista-bombeiros { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .lista-bombeiros li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #ececd6; }
-.lista-bombeiros .nome { font-weight: 500; flex: 1; }
+.lista-bombeiros .nome { font-weight: 500; flex: 1; min-width: 0; overflow-wrap: break-word; }
 .lista-bombeiros .vazio { color: #8a8a78; border-bottom: none; }
 .form-linha { display: block; margin: 0; }
 
@@ -47,7 +49,7 @@
 .linha-acoplar { display: flex; gap: 8px; }
 .linha-acoplar select { flex: 1; min-width: 0; }
 
-select { padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; background: #fff; color: #333; }
+select { padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; background: #fff; color: #333; max-width: 100%; box-sizing: border-box; }
 button:disabled, select:disabled { opacity: .5; cursor: not-allowed; }
 button:focus-visible, select:focus-visible { outline: 3px solid #47a35d; outline-offset: 2px; }
 
@@ -57,9 +59,36 @@ button:focus-visible, select:focus-visible { outline: 3px solid #47a35d; outline
 .linha-troca > div { display: flex; flex-direction: column; gap: 6px; min-width: 220px; }
 
 .chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.chips li { background: #e5e5c9; border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+.chips li { background: #e5e5c9; border-radius: 999px; padding: 6px 14px; font-size: 14px; max-width: 100%; overflow-wrap: break-word; }
+
+@media (max-width: 900px) {
+    .linha-troca > div { flex: 1 1 220px; min-width: 0; }
+}
 
 @media (max-width: 768px) {
     .equipes-conteudo { max-width: 100%; }
-    .linha-troca > div { min-width: 100%; }
+    .grade-viaturas { gap: 16px; }
+    .viatura { padding: 16px; }
+    .bloco-troca, .bloco-sem-viatura { margin-top: 28px; }
+    .linha-troca { gap: 12px; }
+    .linha-troca > div { flex: 1 1 100%; width: 100%; min-width: 0; }
+    .linha-troca button { width: 100%; }
+}
+
+@media (max-width: 600px) {
+    select { font-size: 16px; }
+    .aviso { padding: 10px 12px; }
+    .chips li { font-size: 13.5px; padding: 6px 12px; }
+}
+
+@media (max-width: 480px) {
+    .grade-viaturas { grid-template-columns: 1fr; gap: 14px; }
+    .viatura { padding: 14px; gap: 12px; }
+    .ocupacao { font-size: 1.35rem; }
+    .lista-bombeiros li { flex-wrap: wrap; }
+    .linha-acoplar { flex-direction: column; }
+    .linha-acoplar select,
+    .linha-acoplar button { width: 100%; }
+    .btn-secundario { min-height: 36px; }
+    .bloco-troca, .bloco-sem-viatura { margin-top: 24px; }
 }
